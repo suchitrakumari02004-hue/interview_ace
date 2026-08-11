@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>InterviewAce AI | Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">
+                <i class="bi bi-stars"></i>
+            </div>
+
+            <div>
+                <h4>InterviewAce</h4>
+                <span>AI Career Platform</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <small>MAIN MENU</small>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="#dashboard" class="nav-item active">
+                <i class="bi bi-grid-1x2-fill"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#resume-tools" class="nav-item">
+                <i class="bi bi-file-earmark-text"></i>
+                <span>Resume Tools</span>
+            </a>
+
+            <a href="#career-tools" class="nav-item">
+                <i class="bi bi-briefcase"></i>
+                <span>Career Tools</span>
+            </a>
+
+            <a href="#interview-tools" class="nav-item">
+                <i class="bi bi-mic"></i>
+                <span>Interview</span>
+            </a>
+
+            <a href="#ai-assistant" class="nav-item">
+                <i class="bi bi-robot"></i>
+                <span>AI Assistant</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-section mt-4">
+            <small>ACCOUNT</small>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="/download" class="nav-item">
+                <i class="bi bi-download"></i>
+                <span>Download Report</span>
+            </a>
+
+            <a href="/logout" class="nav-item logout-link">
+                <i class="bi bi-box-arrow-right"></i>
+                <span>Logout</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-help">
+                <div class="help-icon">
+                    <i class="bi bi-lightbulb"></i>
+                </div>
+
+                <div>
+                    <strong>Need help?</strong>
+                    <p>Ask the AI Assistant</p>
+                </div>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main-content" id="dashboard">
+
+        <!-- TOP NAVBAR -->
+
+        <header class="topbar">
+
+            <button class="mobile-menu" onclick="toggleSidebar()">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <div class="topbar-title">
+
+                <span>Workspace</span>
+
+                <h5>Dashboard</h5>
+
+            </div>
+
+            <div class="topbar-actions">
+
+                <button class="icon-btn"
+                        title="AI Assistant"
+                        onclick="document.getElementById('question').focus()">
+
+                    <i class="bi bi-stars"></i>
+
+                </button>
+
+                <a href="/download"
+                   class="top-download">
+
+                    <i class="bi bi-download"></i>
+                    <span>Download Report</span>
+
+                </a>
+
+                <div class="profile">
+
+                    <div class="profile-avatar">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+
+                    <div class="profile-info">
+
+                        <strong>
+                            {{ session.get("user_name", "User") }}
+                        </strong>
+
+                        <span>Candidate</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= PAGE CONTENT ================= -->
+
+        <div class="page-content">
+
+
+            <!-- HERO -->
+
+            <section class="hero-section">
+
+                <div class="hero-text">
+
+                    <div class="hero-badge">
+                        <i class="bi bi-stars"></i>
+                        AI-Powered Career Workspace
+                    </div>
+
+                    <h1>
+                        Welcome back,
+                        <span>{{ session.get("user_name", "Candidate") }}</span> 👋
+                    </h1>
+
+                    <p>
+                        Analyze your resume, improve your ATS score,
+                        prepare for interviews and build your career with AI.
+                    </p>
+
+                    <div class="hero-actions">
+
+                        <a href="#resume-tools"
+                           class="btn-primary-custom">
+
+                            <i class="bi bi-file-earmark-text"></i>
+                            Improve Resume
+
+                        </a>
+
+                        <a href="#interview-tools"
+                           class="btn-secondary-custom">
+
+                            <i class="bi bi-mic"></i>
+                            Practice Interview
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="hero-decoration">
+
+                    <div class="floating-icon icon-one">
+                        <i class="bi bi-file-earmark-check"></i>
+                    </div>
+
+                    <div class="floating-icon icon-two">
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </div>
+
+                    <div class="floating-icon icon-three">
+                        <i class="bi bi-robot"></i>
+                    </div>
+
+                    <div class="hero-circle">
+
+                        <i class="bi bi-stars"></i>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= STATS ================= -->
+
+            <section class="stats-grid">
+
+                <div class="stat-box">
+
+                    <div class="stat-icon blue">
+                        <i class="bi bi-speedometer2"></i>
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span>ATS Score</span>
+
+                        <h2>{{ ats_score }}%</h2>
+
+                        <small>
+                            {% if ats_score >= 80 %}
+                                <i class="bi bi-check-circle-fill"></i>
+                                Excellent
+                            {% elif ats_score >= 60 %}
+                                <i class="bi bi-arrow-up-circle-fill"></i>
+                                Good
+                            {% else %}
+                                <i class="bi bi-exclamation-circle-fill"></i>
+                                Needs Improvement
+                            {% endif %}
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-box">
+
+                    <div class="stat-icon green">
+                        <i class="bi bi-bullseye"></i>
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span>JD Match</span>
+
+                        <h2>{{ jd_score }}%</h2>
+
+                        <small>
+                            Job compatibility
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-box">
+
+                    <div class="stat-icon orange">
+                        <i class="bi bi-star-fill"></i>
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span>Resume Rating</span>
+
+                        <h2 class="rating-text">
+                            {{ rating }}
+                        </h2>
+
+                        <small>
+                            Overall quality
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-box">
+
+                    <div class="stat-icon purple">
+                        <i class="bi bi-code-slash"></i>
+                    </div>
+
+                    <div class="stat-content">
+
+                        <span>Skills Found</span>
+
+                        <h2>{{ skills|length }}</h2>
+
+                        <small>
+                            Technical skills detected
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= ANALYTICS ================= -->
+
+            <section class="content-grid mt-4">
+
+                <div class="dashboard-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <span class="panel-label">RESUME ANALYTICS</span>
+                            <h3>Resume Performance</h3>
+                        </div>
+
+                        <div class="panel-icon">
+                            <i class="bi bi-bar-chart-line"></i>
+                        </div>
+
+                    </div>
+
+
+                    <div class="score-area">
+
+                        <div class="score-ring"
+                             style="--score: {{ ats_score }}">
+
+                            <div class="score-ring-inner">
+
+                                <strong>{{ ats_score }}%</strong>
+
+                                <span>ATS Score</span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="score-details">
+
+                            <div class="score-detail">
+
+                                <div class="detail-title">
+                                    <span>ATS Optimization</span>
+                                    <strong>{{ ats_score }}%</strong>
+                                </div>
+
+                                <div class="mini-progress">
+                                    <div style="width: {{ ats_score }}%;"></div>
+                                </div>
+
+                            </div>
+
+
+                            <div class="score-detail">
+
+                                <div class="detail-title">
+                                    <span>Job Description Match</span>
+                                    <strong>{{ jd_score }}%</strong>
+                                </div>
+
+                                <div class="mini-progress green-progress">
+                                    <div style="width: {{ jd_score }}%;"></div>
+                                </div>
+
+                            </div>
+
+
+                            <div class="score-detail">
+
+                                <div class="detail-title">
+                                    <span>Skills Coverage</span>
+                                    <strong>{{ skills|length }}/{{ skills|length + missing_skills|length }}</strong>
+                                </div>
+
+                                <div class="mini-progress purple-progress">
+
+                                    {% if skills|length + missing_skills|length > 0 %}
+
+                                        <div style="width:
+                                        {{ (skills|length / (skills|length + missing_skills|length) * 100)|round }}%;">
+                                        </div>
+
+                                    {% else %}
+
+                                        <div style="width:0%;"></div>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- QUICK SUMMARY -->
+
+                <div class="dashboard-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <span class="panel-label">AI INSIGHT</span>
+                            <h3>Quick Summary</h3>
+                        </div>
+
+                        <div class="panel-icon purple-icon">
+                            <i class="bi bi-stars"></i>
+                        </div>
+
+                    </div>
+
+                    <div class="summary-box">
+
+                        <div class="summary-ai-icon">
+                            <i class="bi bi-robot"></i>
+                        </div>
+
+                        <p>
+                            {{ summary }}
+                        </p>
+
+                    </div>
+
+                    <div class="summary-footer">
+
+                        <span>
+                            <i class="bi bi-shield-check"></i>
+                            AI Resume Analysis
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= CONTACT + SKILLS ================= -->
+
+            <section class="content-grid mt-4">
+
+                <!-- CONTACT -->
+
+                <div class="dashboard-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <span class="panel-label">PROFILE</span>
+                            <h3>Contact Information</h3>
+                        </div>
+
+                        <div class="panel-icon">
+                            <i class="bi bi-person-vcard"></i>
+                        </div>
+
+                    </div>
+
+
+                    <div class="contact-list">
+
+                        <div class="contact-item">
+
+                            <div class="contact-icon">
+                                <i class="bi bi-envelope"></i>
+                            </div>
+
+                            <div>
+                                <span>Email</span>
+                                <strong>{{ email }}</strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="contact-item">
+
+                            <div class="contact-icon">
+                                <i class="bi bi-telephone"></i>
+                            </div>
+
+                            <div>
+                                <span>Phone</span>
+                                <strong>{{ phone }}</strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="contact-item">
+
+                            <div class="contact-icon linkedin-icon">
+                                <i class="bi bi-linkedin"></i>
+                            </div>
+
+                            <div>
+                                <span>LinkedIn</span>
+                                <strong>{{ linkedin }}</strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="contact-item">
+
+                            <div class="contact-icon github-icon">
+                                <i class="bi bi-github"></i>
+                            </div>
+
+                            <div>
+                                <span>GitHub</span>
+                                <strong>{{ github }}</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SKILLS -->
+
+                <div class="dashboard-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <span class="panel-label">SKILL ANALYSIS</span>
+                            <h3>Skills Overview</h3>
+                        </div>
+
+                        <div class="skill-count">
+                            {{ skills|length }} Found
+                        </div>
+
+                    </div>
+
+
+                    <div class="skill-heading success-heading">
+
+                        <span>
+                            <i class="bi bi-check-circle-fill"></i>
+                            Detected Skills
+                        </span>
+
+                    </div>
+
+                    <div class="skill-list">
+
+                        {% for skill in skills %}
+
+                            <span class="skill-tag success-tag">
+                                {{ skill }}
+                            </span>
+
+                        {% else %}
+
+                            <span class="empty-state">
+                                No skills detected.
+                            </span>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <div class="skill-heading danger-heading mt-4">
+
+                        <span>
+                            <i class="bi bi-exclamation-circle-fill"></i>
+                            Missing Skills
+                        </span>
+
+                    </div>
+
+                    <div class="skill-list">
+
+                        {% for skill in missing_skills %}
+
+                            <span class="skill-tag danger-tag">
+                                {{ skill }}
+                            </span>
+
+                        {% else %}
+
+                            <span class="empty-state">
+                                No major missing skills detected.
+                            </span>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= AI SUGGESTIONS ================= -->
+
+            <section class="dashboard-panel mt-4">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <span class="panel-label">AI RECOMMENDATIONS</span>
+
+                        <h3>How to Improve Your Resume</h3>
+
+                    </div>
+
+                    <div class="panel-icon orange-icon">
+                        <i class="bi bi-lightbulb"></i>
+                    </div>
+
+                </div>
+
+
+                <div class="suggestion-grid">
+
+                    {% for item in suggestions %}
+
+                    <div class="suggestion-card">
+
+                        <div class="suggestion-number">
+                            {{ loop.index }}
+                        </div>
+
+                        <div>
+
+                            <p>{{ item }}</p>
+
+                        </div>
+
+                    </div>
+
+                    {% else %}
+
+                    <div class="empty-message">
+                        No suggestions available.
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= RESUME TOOLS ================= -->
+
+            <section id="resume-tools" class="section-heading mt-5">
+
+                <div>
+
+                    <span>RESUME WORKSPACE</span>
+
+                    <h2>Improve Your Resume</h2>
+
+                    <p>
+                        Use AI-powered tools to make your resume stronger.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <section class="tools-grid">
+
+                <!-- REWRITER -->
+
+                <div class="tool-card blue-tool">
+
+                    <div class="tool-top">
+
+                        <div class="tool-icon">
+                            <i class="bi bi-pencil-square"></i>
+                        </div>
+
+                        <span class="tool-badge">
+                            AI POWERED
+                        </span>
+
+                    </div>
+
+                    <h3>AI Resume Rewriter</h3>
+
+                    <p>
+                        Rewrite your resume using professional,
+                        concise and ATS-friendly language.
+                    </p>
+
+                    <form action="/rewrite" method="POST">
+
+                        <button class="tool-button">
+
+                            Rewrite Resume
+                            <i class="bi bi-arrow-right"></i>
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- REVIEW -->
+
+                <div class="tool-card orange-tool">
+
+                    <div class="tool-top">
+
+                        <div class="tool-icon">
+                            <i class="bi bi-stars"></i>
+                        </div>
+
+                        <span class="tool-badge">
+                            AI REVIEW
+                        </span>
+
+                    </div>
+
+                    <h3>AI Resume Review</h3>
+
+                    <p>
+                        Get detailed feedback about grammar,
+                        formatting, skills and projects.
+                    </p>
+
+                    <form action="/resume_review" method="POST">
+
+                        <button class="tool-button">
+
+                            Review Resume
+                            <i class="bi bi-arrow-right"></i>
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- COVER LETTER -->
+
+                <div class="tool-card green-tool">
+
+                    <div class="tool-top">
+
+                        <div class="tool-icon">
+                            <i class="bi bi-envelope-paper"></i>
+                        </div>
+
+                        <span class="tool-badge">
+                            ATS READY
+                        </span>
+
+                    </div>
+
+                    <h3>AI Cover Letter</h3>
+
+                    <p>
+                        Generate a professional cover letter
+                        based on your resume.
+                    </p>
+
+                    <form action="/cover_letter" method="POST">
+
+                        <button class="tool-button">
+
+                            Generate Letter
+                            <i class="bi bi-arrow-right"></i>
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= CAREER TOOLS ================= -->
+
+            <section id="career-tools" class="section-heading mt-5">
+
+                <div>
+
+                    <span>CAREER INTELLIGENCE</span>
+
+                    <h2>Build Your Career</h2>
+
+                    <p>
+                        Discover suitable jobs and identify your skill gaps.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <section class="career-grid">
+
+                <!-- JOBS -->
+
+                <div class="career-card">
+
+                    <div class="career-icon purple-bg">
+                        <i class="bi bi-briefcase-fill"></i>
+                    </div>
+
+                    <h3>Recommended Jobs</h3>
+
+                    <p>
+                        Find career opportunities that match
+                        your resume and skills.
+                    </p>
+
+                    <a href="/recommended_jobs"
+                       class="career-button">
+
+                        Explore Jobs
+                        <i class="bi bi-arrow-up-right"></i>
+
+                    </a>
+
+                </div>
+
+
+                <!-- SKILL GAP -->
+
+                <div class="career-card">
+
+                    <div class="career-icon red-bg">
+                        <i class="bi bi-bar-chart-steps"></i>
+                    </div>
+
+                    <h3>Skill Gap Analysis</h3>
+
+                    <p>
+                        Compare your resume with a job description
+                        and discover missing skills.
+                    </p>
+
+                    <form action="/skill_gap" method="POST">
+
+                        <textarea
+                            class="career-input"
+                            name="job"
+                            rows="3"
+                            placeholder="Paste Job Description here..."
+                            required></textarea>
+
+                        <button class="career-button">
+
+                            Analyze Skills
+                            <i class="bi bi-arrow-right"></i>
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- ROADMAP -->
+
+                <div class="career-card">
+
+                    <div class="career-icon dark-bg">
+                        <i class="bi bi-signpost-2-fill"></i>
+                    </div>
+
+                    <h3>Career Roadmap</h3>
+
+                    <p>
+                        Generate a step-by-step learning roadmap
+                        for your target role.
+                    </p>
+
+                    <form action="/roadmap" method="POST">
+
+                        <input
+                            type="text"
+                            name="job"
+                            class="career-input"
+                            placeholder="e.g. Python Backend Developer"
+                            required>
+
+                        <button class="career-button">
+
+                            Generate Roadmap
+                            <i class="bi bi-arrow-right"></i>
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= INTERVIEW ================= -->
+
+            <section id="interview-tools"
+                     class="interview-banner mt-5">
+
+                <div class="interview-content">
+
+                    <div class="interview-icon">
+                        <i class="bi bi-mic-fill"></i>
+                    </div>
+
+                    <div>
+
+                        <span>INTERVIEW PREPARATION</span>
+
+                        <h2>Ready for your next interview?</h2>
+
+                        <p>
+                            Practice with AI-generated questions
+                            and improve your interview confidence.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <a href="/interview"
+                   class="interview-button">
+
+                    Start Mock Interview
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </section>
+
+
+            <!-- ================= INTERVIEW QUESTIONS ================= -->
+
+            <section class="dashboard-panel mt-4">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <span class="panel-label">
+                            PERSONALIZED QUESTIONS
+                        </span>
+
+                        <h3>AI Interview Questions</h3>
+
+                    </div>
+
+                    <div class="panel-icon">
+                        <i class="bi bi-question-circle"></i>
+                    </div>
+
+                </div>
+
+
+                <div class="questions-list">
+
+                    {% for q in questions %}
+
+                    <div class="question-item">
+
+                        <div class="question-number">
+                            {{ loop.index }}
+                        </div>
+
+                        <p>{{ q }}</p>
+
+                    </div>
+
+                    {% else %}
+
+                    <p class="empty-message">
+                        Upload a resume to generate personalized questions.
+                    </p>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= AI ASSISTANT ================= -->
+
+            <section id="ai-assistant"
+                     class="ai-assistant mt-5">
+
+                <div class="ai-header">
+
+                    <div class="ai-title">
+
+                        <div class="ai-avatar">
+                            <i class="bi bi-robot"></i>
+                        </div>
+
+                        <div>
+
+                            <span>AI CAREER ASSISTANT</span>
+
+                            <h2>Your personal career copilot</h2>
+
+                        </div>
+
+                    </div>
+
+                    <div class="ai-status">
+
+                        <span class="status-dot"></span>
+                        Online
+
+                    </div>
+
+                </div>
+
+
+                <div id="chat-box"
+                     class="chat-box">
+
+                    <div class="ai-message">
+
+                        <div class="message-avatar">
+                            <i class="bi bi-robot"></i>
+                        </div>
+
+                        <div class="message-content">
+
+                            <span>InterviewAce AI</span>
+
+                            <p>
+                                Hi! 👋 Ask me anything about your resume,
+                                interviews, jobs, skills or career.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="chat-input-area">
+
+                    <input
+                        type="text"
+                        id="question"
+                        class="chat-input"
+                        placeholder="Ask about your resume, interview or career..."
+                        autocomplete="off">
+
+                    <button
+                        class="send-button"
+                        onclick="sendQuestion()">
+
+                        <i class="bi bi-send-fill"></i>
+
+                    </button>
+
+                </div>
+
+                <div class="chat-hint">
+
+                    <span>
+                        <i class="bi bi-stars"></i>
+                        Powered by Llama AI
+                    </span>
+
+                    <span>
+                        Press Enter to send
+                    </span>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= FOOTER ================= -->
+
+            <footer class="dashboard-footer">
+
+                <div>
+
+                    <strong>
+                        <i class="bi bi-stars"></i>
+                        InterviewAce AI
+                    </strong>
+
+                    <span>
+                        Your AI-powered career companion.
+                    </span>
+
+                </div>
+
+                <div>
+                    © 2026 InterviewAce AI
+                </div>
+
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+function toggleSidebar() {
+
+    const sidebar = document.getElementById("sidebar");
+
+    sidebar.classList.toggle("sidebar-open");
+
+}
+
+
+const questionInput = document.getElementById("question");
+
+if (questionInput) {
+
+    questionInput.addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter") {
+
+            event.preventDefault();
+
+            sendQuestion();
+
+        }
+
+    });
+
+}
+
+
+async function sendQuestion() {
+
+    const question = document.getElementById("question").value.trim();
+
+    if (!question) {
+        return;
+    }
+
+    const chatBox = document.getElementById("chat-box");
+
+    chatBox.innerHTML += `
+
+        <div class="user-message">
+
+            <div class="message-content">
+
+                <span>You</span>
+
+                <p>${escapeHtml(question)}</p>
+
+            </div>
+
+            <div class="message-avatar user-avatar">
+                <i class="bi bi-person-fill"></i>
+            </div>
+
+        </div>
+
+    `;
+
+    document.getElementById("question").value = "";
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+
+    const loadingId = "loading-" + Date.now();
+
+    chatBox.innerHTML += `
+
+        <div class="ai-message" id="${loadingId}">
+
+            <div class="message-avatar">
+                <i class="bi bi-robot"></i>
+            </div>
+
+            <div class="message-content">
+
+                <span>InterviewAce AI</span>
+
+                <p class="typing-text">
+                    Thinking<span>.</span><span>.</span><span>.</span>
+                </p>
+
+            </div>
+
+        </div>
+
+    `;
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+
+    try {
+
+        const formData = new FormData();
+
+        formData.append("question", question);
+
+
+        const response = await fetch("/chat", {
+
+            method: "POST",
+            body: formData
+
+        });
+
+
+        if (!response.ok) {
+
+            throw new Error("Server error");
+
+        }
+
+
+        const data = await response.json();
+
+
+        const loadingElement =
+            document.getElementById(loadingId);
+
+        if (loadingElement) {
+            loadingElement.remove();
+        }
+
+
+        chatBox.innerHTML += `
+
+            <div class="ai-message">
+
+                <div class="message-avatar">
+                    <i class="bi bi-robot"></i>
+                </div>
+
+                <div class="message-content">
+
+                    <span>InterviewAce AI</span>
+
+                    <p>${escapeHtml(data.answer || "No response received.")}</p>
+
+                </div>
+
+            </div>
+
+        `;
+
+
+    } catch (error) {
+
+        const loadingElement =
+            document.getElementById(loadingId);
+
+        if (loadingElement) {
+            loadingElement.remove();
+        }
+
+
+        chatBox.innerHTML += `
+
+            <div class="ai-message error-message">
+
+                <div class="message-avatar">
+                    <i class="bi bi-exclamation-triangle"></i>
+                </div>
+
+                <div class="message-content">
+
+                    <span>InterviewAce AI</span>
+
+                    <p>
+                        Sorry, I couldn't connect to the AI service.
+                        Please make sure Ollama is running.
+                    </p>
+
+                </div>
+
+            </div>
+
+        `;
+
+    }
+
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+}
+
+
+function escapeHtml(text) {
+
+    const div = document.createElement("div");
+
+    div.textContent = text;
+
+    return div.innerHTML;
+
+}
+
+
+document.querySelectorAll(".sidebar .nav-item").forEach(item => {
+
+    item.addEventListener("click", function() {
+
+        document.querySelectorAll(".sidebar .nav-item")
+            .forEach(nav => nav.classList.remove("active"));
+
+        this.classList.add("active");
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

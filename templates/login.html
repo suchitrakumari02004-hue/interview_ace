@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>InterviewAce AI - Login</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Inter", sans-serif;
+            background:
+                radial-gradient(circle at 10% 20%, rgba(99,102,241,.30), transparent 30%),
+                radial-gradient(circle at 90% 80%, rgba(124,58,237,.30), transparent 30%),
+                linear-gradient(135deg, #111827, #312e81, #4c1d95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 1050px;
+            min-height: 650px;
+            background: rgba(255,255,255,.96);
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0,0,0,.30);
+            display: flex;
+        }
+
+        /* LEFT SIDE */
+
+        .brand-section {
+            width: 48%;
+            padding: 60px;
+            color: white;
+            background:
+                linear-gradient(145deg, #4f46e5, #6366f1 45%, #7c3aed);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-section::before {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.08);
+            top: -100px;
+            right: -100px;
+        }
+
+        .brand-section::after {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.06);
+            bottom: -100px;
+            left: -70px;
+        }
+
+        .brand-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo {
+            width: 72px;
+            height: 72px;
+            border-radius: 20px;
+            background: rgba(255,255,255,.16);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            margin-bottom: 28px;
+            border: 1px solid rgba(255,255,255,.25);
+        }
+
+        .brand-section h1 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .brand-section .subtitle {
+            font-size: 18px;
+            line-height: 1.7;
+            color: rgba(255,255,255,.85);
+            margin-bottom: 35px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 18px 0;
+            font-size: 15px;
+            color: rgba(255,255,255,.95);
+        }
+
+        .feature i {
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            background: rgba(255,255,255,.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* RIGHT SIDE */
+
+        .login-section {
+            width: 52%;
+            padding: 65px;
+            display: flex;
+            align-items: center;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 430px;
+            margin: auto;
+        }
+
+        .login-box h2 {
+            font-size: 30px;
+            font-weight: 800;
+            color: #111827;
+            margin-bottom: 8px;
+        }
+
+        .login-description {
+            color: #6b7280;
+            margin-bottom: 35px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 9px;
+        }
+
+        .input-group {
+            margin-bottom: 22px;
+        }
+
+        .input-group-text {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-right: none;
+            color: #6366f1;
+            font-size: 19px;
+            padding-left: 16px;
+            padding-right: 16px;
+        }
+
+        .form-control {
+            height: 55px;
+            border: 1px solid #e5e7eb;
+            border-left: none;
+            font-size: 15px;
+            box-shadow: none !important;
+        }
+
+        .form-control:focus {
+            border-color: #6366f1;
+        }
+
+        .input-group:focus-within .input-group-text {
+            border-color: #6366f1;
+        }
+
+        .login-btn {
+            width: 100%;
+            height: 55px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            transition: .25s;
+            box-shadow: 0 10px 25px rgba(99,102,241,.25);
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(99,102,241,.35);
+        }
+
+        .login-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 18px;
+            font-size: 14px;
+        }
+
+        .login-links a {
+            color: #4f46e5;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .login-links a:hover {
+            text-decoration: underline;
+        }
+
+        .register-text {
+            text-align: center;
+            color: #6b7280;
+            margin-top: 30px;
+            font-size: 14px;
+        }
+
+        .register-text a {
+            color: #4f46e5;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .security {
+            text-align: center;
+            margin-top: 35px;
+            font-size: 12px;
+            color: #9ca3af;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 850px) {
+
+            .login-wrapper {
+                max-width: 500px;
+                min-height: auto;
+            }
+
+            .brand-section {
+                display: none;
+            }
+
+            .login-section {
+                width: 100%;
+                padding: 45px 30px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="login-wrapper">
+
+    <!-- LEFT BRANDING -->
+
+    <div class="brand-section">
+
+        <div class="brand-content">
+
+            <div class="logo">
+                🤖
+            </div>
+
+            <h1>InterviewAce AI</h1>
+
+            <p class="subtitle">
+                Your intelligent career companion for
+                resumes, interviews and job preparation.
+            </p>
+
+            <div class="feature">
+                <i class="bi bi-file-earmark-text"></i>
+                AI-powered Resume Analysis
+            </div>
+
+            <div class="feature">
+                <i class="bi bi-bar-chart"></i>
+                ATS Score & Skill Gap Analysis
+            </div>
+
+            <div class="feature">
+                <i class="bi bi-mic"></i>
+                AI Mock Interview Practice
+            </div>
+
+            <div class="feature">
+                <i class="bi bi-briefcase"></i>
+                Personalized Career Guidance
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- LOGIN -->
+
+    <div class="login-section">
+
+        <div class="login-box">
+
+            <h2>Welcome back 👋</h2>
+
+            <p class="login-description">
+                Sign in to continue to your InterviewAce dashboard.
+            </p>
+
+            <form action="/login" method="POST">
+
+                <label class="form-label">
+                    Email Address
+                </label>
+
+                <div class="input-group">
+
+                    <span class="input-group-text">
+                        <i class="bi bi-envelope"></i>
+                    </span>
+
+                    <input
+                        type="email"
+                        name="email"
+                        class="form-control"
+                        placeholder="you@example.com"
+                        required>
+
+                </div>
+
+
+                <label class="form-label">
+                    Password
+                </label>
+
+                <div class="input-group">
+
+                    <span class="input-group-text">
+                        <i class="bi bi-lock"></i>
+                    </span>
+
+                    <input
+                        type="password"
+                        name="password"
+                        class="form-control"
+                        placeholder="Enter your password"
+                        required>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="login-btn">
+
+                    <i class="bi bi-box-arrow-in-right"></i>
+                    &nbsp; Sign In
+
+                </button>
+
+            </form>
+
+
+            <div class="login-links">
+
+                <a href="#">
+                    Forgot password?
+                </a>
+
+                <span>
+                    Secure Login
+                </span>
+
+            </div>
+
+
+            <div class="register-text">
+
+                Don't have an account?
+
+                <a href="/signup">
+                    Create account
+                </a>
+
+            </div>
+
+
+            <div class="security">
+
+                <i class="bi bi-shield-check"></i>
+
+                Your account information is securely handled.
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
